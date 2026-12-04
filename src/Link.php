@@ -238,12 +238,19 @@ class Link extends Obj implements Stringable
 		array|null $additional = null
 	): ?string {
 		$rel = [];
+		$external = static::isExternal($href);
 
-		if (static::isExternal($href)) {
+		if ($external) {
 			$rel[] = 'external';
+		}
 
-			if ($newTab) {
-				$rel = [...$rel, 'noopener', 'noreferrer'];
+		// `target="_blank"` keeps `window.opener` unless `noopener` is set,
+		// including for same-origin URLs.
+		if ($newTab) {
+			$rel[] = 'noopener';
+
+			if ($external) {
+				$rel[] = 'noreferrer';
 			}
 		}
 
