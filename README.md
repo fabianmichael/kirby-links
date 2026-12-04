@@ -42,7 +42,7 @@ fields:
 ```php
 # site/templates/article.php
 
-<?php if ($link = $page->author()->toBlocks()->first()?->toResolvedLink()): ?>
+<?php if ($link = $page->author()->toResolvedLink()): ?>
   <p>Author: <?= $link ?></p>
 <?php endif ?>
 ```
@@ -66,10 +66,8 @@ fields:
 # site/templates/article.php
 
 <ul>
-  <?php foreach ($page->further_reading()->toBlocks() as $link): ?>
-    <?php if ($link = $link->toResolvedLink()): ?>
-      <li><?= $link ?></li>
-    <?php endif ?>
+  <?php foreach ($page->authors()->toResolvedLinks() as $link): ?>
+    <li><?= $link ?></li>
   <?php endforeach ?>
 </ul>
 ```
@@ -113,25 +111,23 @@ fields:
 
 <?php
 
-$buttons = $block->buttons()->toBlocks();
+$buttons = $block->buttons()->toResolvedLinks();
 
-if (!$buttons->hasValidLinks()) {
+if ($buttons->isEmpty()) {
   return;
 }
 
 <ul>
   <?php foreach ($buttons as $button): ?>
-    <?php if ($button = $button->toResolvedLink): ?>
-      <?php $style = $button->style()->or('primary')->toString() ?>
-      <li>
-        <a <?= $button->attr()->merge([
-          'class' => [
-            'button',
-            "button--{$style}"
-          ],
-        ]) ?>><?= html($button->text()) ?></a>
-      </li>
-    <?php endif ?>
+    <?php $style = $button->fields()->style()->or('primary')->toString() ?>
+    <li>
+      <a <?= $button->attr()->merge([
+        'class' => [
+          'button',
+          "button--{$style}"
+        ],
+      ]) ?>><?= html($button->text()) ?></a>
+    </li>
   <?php endforeach ?>
 </ul>
 ```
