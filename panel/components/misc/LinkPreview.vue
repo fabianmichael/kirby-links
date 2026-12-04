@@ -19,10 +19,6 @@
 
 <script>
 export default {
-  props: {
-		type: String,
-    content: Object,
-	},
 	data() {
 		return {
 			model: null,
@@ -30,6 +26,8 @@ export default {
 		};
 	},
   props: {
+    content: Object,
+    type: String,
     content: Object,
     url: {
       type: Boolean,
