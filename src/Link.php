@@ -265,9 +265,16 @@ class Link extends Obj implements Stringable
 
 	public static function isExternal(string $href): bool
 	{
+		$scheme = strtolower((string) parse_url($href, PHP_URL_SCHEME));
+
+		// These schemes have no host, but they are not links to another site.
+		if (in_array($scheme, ['mailto', 'tel'], true)) {
+			return false;
+		}
+
 		$host = parse_url($href, PHP_URL_HOST);
 
-		if ($host === null && parse_url($href, PHP_URL_SCHEME) === null) {
+		if ($host === null && $scheme === '') {
 			// relative URLs (e.g. `/foo`, `#anchor`) always point to this site
 			return false;
 		}
