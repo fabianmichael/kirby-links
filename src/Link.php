@@ -142,7 +142,11 @@ class Link extends Obj implements Stringable
 				return null;
 			}
 
-			$result['content'] = $link->content()->toArray();
+			// Content is already the field bag. Block and StructureObject
+			// expose it through content().
+			$result['content'] = $link instanceof Content
+				? $link->toArray()
+				: $link->content()->toArray();
 
 			if (str_starts_with($value, '#')) {
 				// handle anchor links separately, since Kirby’s
