@@ -132,6 +132,7 @@ class Link extends Obj implements Stringable
 			// Link field group from various sources
 
 			$result['target'] = r($link->new_tab()->toBool(), '_blank');
+			$result['download'] = $link->download()->toBool();
 			$result['ariaLabel'] = $link->aria_label()->value() ?: null;
 			$result['rel'] = $link->rel()->split();
 			$value = $link->link()->value();
